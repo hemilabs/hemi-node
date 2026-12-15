@@ -158,7 +158,7 @@ services:
 
   # Hemi L2 node
   op-geth-l2:
-    image: ghcr.io/hemilabs/op-geth:c8b82cd@sha256:601aa673795b6c44f6a2f94855e6f55329f035fb799e81311ccc92a5e8b97f57
+    image: ghcr.io/hemilabs/op-geth:3223e57@sha256:209f82d69a4fd9b799590511370381ac6cba5e2fbc8dc8e40f925ce8c818cb99
     platform: linux/amd64
     # XXX does geth need to be fully synced
     profiles: ["hemi", "hemi-min", "full"]
