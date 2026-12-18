@@ -9,6 +9,7 @@ jwt.hex
 op-node-priv-key.txt
 mainnet/entrypoint.sh
 testnet/entrypoint.sh
+testnet/missing_btc_blocks.txt
 
 ### Common editors
 ## Vim

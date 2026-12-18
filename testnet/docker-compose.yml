@@ -158,7 +158,7 @@ services:
 
   # Hemi L2 node
   op-geth-l2:
-    image: ghcr.io/hemilabs/op-geth:a1c6082@sha256:5472fe0c52739d44268799965cda1d65357e1ad67c0b0880fe014fc88ff7d936
+    image: ghcr.io/hemilabs/op-geth:3c57f2e@sha256:4f062e87810b4f902620919baad59d498037ab0bdc770d1d563c17f341e1e410
     platform: linux/amd64
     # XXX does geth need to be fully synced
     profiles: ["hemi", "hemi-min", "full"]
@@ -182,6 +182,10 @@ services:
       - ./rollup.json:/tmp/rollup.json
       - ./l2-config.toml:/tmp/l2-config.toml
       - tbc_data:/tbcdata
+      # op-geth appends every missing testnet3 BTC block hash here (archive
+      # sync only). Create the file first (touch + chmod 666) or Docker will
+      # create a directory and op-geth will panic.
+      - ./missing_btc_blocks.txt:/tmp/missing_btc_blocks.txt
     environment:
       OP_GETH_L1_RPC: "${GETHL1ENDPOINT:-http://geth-l1:8545}"
       OP_GETH_L2_READINESS_RPC: "http://localhost:18546"
